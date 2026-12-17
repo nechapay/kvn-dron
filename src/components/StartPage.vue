@@ -3,12 +3,19 @@ import { ref, computed, onMounted } from 'vue'
 import ShieldButton from './shieldButton.vue'
 import Modal from './Modal.vue'
 
+import { storeToRefs } from 'pinia'
+import { useDataStore } from '@/stores/dataStore'
+
+const dataStore = useDataStore()
+
+const { data, theoryCategories } = storeToRefs(dataStore)
+
 let slideToggle = ref(false)
 
 const isOpen = ref(false)
 
 function clickedHandle(val) {
-  console.log(val)
+  console.log(data.value)
   if (val === 'Теория') slideToggle.value = true
   else isOpen.value = true
 }
@@ -18,21 +25,14 @@ function clickedHandle(val) {
     <div class="slide">
       <Transition name="fade" mode="out-in">
         <div class="slide-grid" v-if="!slideToggle">
-          <div class="shield-container">
-            <ShieldButton @clicked="clickedHandle" label="Теория" />
+          <div class="shield-container" v-for="item in data" :key="item.id">
+            <ShieldButton @clicked="clickedHandle" :label="item.name" />
           </div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Задания" /></div>
         </div>
         <div class="slide-grid" v-else>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="История" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Ключевые особенности" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Характеристики" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Боевое применение" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Аналоги" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Конструкция" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Разновидности" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Принцип работы" /></div>
-          <div class="shield-container"><ShieldButton @clicked="clickedHandle" label="Боевая часть" /></div>
+          <div class="shield-container" v-for="item in theoryCategories" :key="item.id">
+            <ShieldButton @clicked="clickedHandle" :label="item.name" />
+          </div>
           <button class="return my-button" @click="slideToggle = false">Назад</button>
         </div>
       </Transition>
