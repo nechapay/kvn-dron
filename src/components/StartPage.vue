@@ -1,7 +1,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import ShieldButton from './shieldButton.vue'
+import TheoryView from './theoryView.vue'
 import Modal from './Modal.vue'
+import ShieldCard from './ShieldCard.vue'
 
 import { storeToRefs } from 'pinia'
 import { useDataStore } from '@/stores/dataStore'
@@ -30,20 +32,18 @@ function clickedHandle(val) {
           </div>
         </div>
         <div class="slide-grid" v-else>
-          <div class="shield-container" v-for="item in theoryCategories" :key="item.id">
-            <ShieldButton @clicked="clickedHandle" :label="item.name" />
-          </div>
+          <ShieldCard v-for="item in theoryCategories" :key="item.id" :item="item" />
           <button class="return my-button" @click="slideToggle = false">Назад</button>
         </div>
       </Transition>
     </div>
-    <Modal v-model="isOpen">
+    <!-- <Modal v-model="isOpen">
       <div class="dialog">
         <h2>Заголовок</h2>
         <p>Какой-то текст</p>
         <button @click="isOpen = false">Закрыть</button>
       </div>
-    </Modal>
+    </Modal> -->
   </div>
 </template>
 
@@ -146,10 +146,5 @@ function clickedHandle(val) {
   align-items: center;
   justify-content: center;
   transform: translate(-50%, -50%);
-}
-
-.dialog {
-  width: 1200px;
-  height: 600px;
 }
 </style>
